@@ -8,13 +8,15 @@ while True:
     if not ret:
         print("Camera error")
         break;
-    frame[:,:,0] *= 0;
-    frame[:,:,1] *= 0;
-    cv2.normalize(frame, frame, 0, 255, cv2.NORM_MINMAX);
+    img_fim = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY);
+    img_blur = cv2.GaussianBlur(img_fim, (17,17), 0);
+    thresh_otsu, img_otsu = cv2.threshold(img_blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU);
 
-    cv2.imshow("Mereanificator 2000", frame);
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        cap.release();
-        cv2.destroyAllWindows();
+    cv2.imshow("Not Mereanificator 2000", img_otsu);
+    key = cv2.waitKey(1) & 0xFF;
+    if key == ord('q') or cv2.getWindowProperty("Not Mereanificator 2000", cv2.WND_PROP_VISIBLE) < 1:
         break;
+
+cap.release();
+cv2.destroyAllWindows();
 
