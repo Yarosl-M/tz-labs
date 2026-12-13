@@ -1,6 +1,7 @@
 import cv2;
 import time;
 import numpy as np;
+import math;
 
 # NOTE: remove later lol
 def bepis_print(what, freq):
@@ -49,6 +50,12 @@ while True:
     tinted = np.where(mask[:,:,None] > 0, frame, frame // 4);
     # отобразить контуры объектов
     cv2.drawContours(tinted, contours, -1, (43, 255, 255), 2);
+
+    if len(contours) > 0:
+        the_ultimate_contour = max(contours, key=cv2.contourArea);
+        x,y,w,h = cv2.boundingRect(the_ultimate_contour);
+        cv2.rectangle(tinted, (x,y), (x+w,y+h),
+                      (25, 25, 255), 2);
 
     # вывод изображения на экран
     cv2.imshow("LAB # 4", tinted);
