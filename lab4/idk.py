@@ -31,8 +31,9 @@ while True:
     blur = cv2.GaussianBlur(hsv, (15, 15), 0);
     # маска
     mask = cv2.inRange(blur, lower, upper);
-    # вывести маску
-    cv2.imshow("LAB # 4", cv2.bitwise_and(frame, frame, mask=mask));
+    cv2.imshow("LAB # 4", np.where(mask[:,:,None] > 0, frame, frame // 4));
+    
+    # cv2.imshow("LAB # 4", cv2.bitwise_and(frame, frame, mask=mask));
 
 
     # img_fim = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY);
