@@ -50,7 +50,6 @@ while True:
     # отобразить контуры объектов
     cv2.drawContours(tinted, contours, -1, (43, 255, 255), 2);
 
-    bepis_print(len(contours), 43);
     # вывод изображения на экран
     cv2.imshow("LAB # 4", tinted);
     
