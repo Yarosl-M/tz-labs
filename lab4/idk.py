@@ -2,8 +2,12 @@ import cv2;
 import time;
 import numpy as np;
 
-cap = cv2.VideoCapture(0);
+# NOTE: remove later lol
+def bepis_print(what, freq):
+    if i % freq == 0:
+        print(f"\r\033[2K{what}", end="",flush=True);
 
+cap = cv2.VideoCapture(0);
 
 # Границы цветовой маски в формате HSV
 # Для начала будем искать зелёные объекты
@@ -17,6 +21,9 @@ v_max = 255;
 
 lower = np.array((h_min, s_min, v_min), np.uint8);
 upper = np.array((h_max, s_max, v_max), np.uint8);
+
+min_area = 350;
+max_area = 1225 * 1997;
 
 t1 = time.time();
 i = 0;
@@ -36,12 +43,15 @@ while True:
        mask,
         cv2.RETR_EXTERNAL,
         cv2.CHAIN_APPROX_SIMPLE);
-
+    # фильтровать по размеру
+    contours = [c for c in contours if min_area <= cv2.contourArea(c) < max_area]
+    # с затемнением
     tinted = np.where(mask[:,:,None] > 0, frame, frame // 4);
-
+    # отобразить контуры объектов
     cv2.drawContours(tinted, contours, -1, (43, 255, 255), 2);
 
-
+    bepis_print(len(contours), 43);
+    # вывод изображения на экран
     cv2.imshow("LAB # 4", tinted);
     
     i += 1;
