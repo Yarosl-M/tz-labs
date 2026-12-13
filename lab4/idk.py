@@ -44,15 +44,6 @@ while True:
 
     cv2.imshow("LAB # 4", tinted);
     
-    # cv2.imshow("LAB # 4", cv2.bitwise_and(frame, frame, mask=mask));
-
-
-    # img_fim = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY);
-    # for j in range(1000):
-    # img_blur = cv2.GaussianBlur(img_fim, (17,17), 0);
-    # thresh_otsu, img_otsu = cv2.threshold(img_blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU);
-
-    # cv2.imshow("Not Mereanificator 2000", frame);
     i += 1;
     key = cv2.waitKey(1) & 0xFF;
     if key == ord('q') or cv2.getWindowProperty("LAB # 4", cv2.WND_PROP_VISIBLE) < 1:
