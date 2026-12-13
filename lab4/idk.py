@@ -56,6 +56,9 @@ while True:
         x,y,w,h = cv2.boundingRect(the_ultimate_contour);
         cv2.rectangle(tinted, (x,y), (x+w,y+h),
                       (25, 25, 255), 2);
+        cv2.putText(tinted, f"({x}; {y}), w={w}, h={h}",
+                    (x, max(y - 10, 20)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2);
 
     # вывод изображения на экран
     cv2.imshow("LAB # 4", tinted);
