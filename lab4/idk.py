@@ -31,7 +31,18 @@ while True:
     blur = cv2.GaussianBlur(hsv, (15, 15), 0);
     # маска
     mask = cv2.inRange(blur, lower, upper);
-    cv2.imshow("LAB # 4", np.where(mask[:,:,None] > 0, frame, frame // 4));
+    # поиск контуров
+    contours, hierarchy = cv2.findContours(
+       mask,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE);
+
+    tinted = np.where(mask[:,:,None] > 0, frame, frame // 4);
+
+    cv2.drawContours(tinted, contours, -1, (43, 255, 255), 2);
+
+
+    cv2.imshow("LAB # 4", tinted);
     
     # cv2.imshow("LAB # 4", cv2.bitwise_and(frame, frame, mask=mask));
 
