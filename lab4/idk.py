@@ -2,6 +2,7 @@ import cv2;
 import time;
 import numpy as np;
 import math;
+from pathlib import Path;
 
 # NOTE: remove later lol
 def bepis_print(what, freq):
@@ -28,6 +29,9 @@ max_area = 1225 * 1997;
 
 t1 = time.time();
 i = 0;
+
+overlay = cv2.imread("./point.png", cv2.IMREAD_UNCHANGED)
+
 while True:
     ret, frame = cap.read();
 
@@ -56,6 +60,22 @@ while True:
         x,y,w,h = cv2.boundingRect(the_ultimate_contour);
         cv2.rectangle(tinted, (x,y), (x+w,y+h),
                       (25, 25, 255), 2);
+        # Overlay the image
+        oh, ow = overlay.shape[:2]
+        bgh, bgw = tinted.shape[:2];
+        pos = (x + w//2, y + h//2); # stands for Piece Of $!$?
+        anchor = (0, -205);
+        left, top = pos[0] + anchor[0], pos[1] + anchor[1]
+
+        x1, y1 = max(left, 0), max(top, 0)
+        x2, y2 = min(left + ow, bgw), min(top + oh, bgh)
+        if x1 < x2 and y1 < y2:
+            overlay_part = overlay[y1 - top:y2 - top, x1 - left:x2 - left]
+            alpha = overlay_part[:, :, 3:4].astype(np.float32) / 255
+            tinted[y1:y2, x1:x2] = (
+                overlay_part[:, :, :3].astype(np.float32) * alpha
+                + tinted[y1:y2, x1:x2].astype(np.float32) * (1 - alpha)
+            ).astype(np.uint8)
 
     # вывод изображения на экран
     cv2.imshow("LAB # 4", tinted);
