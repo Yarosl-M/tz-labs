@@ -1,12 +1,7 @@
 import cv2;
 import time;
 import numpy as np;
-import math;
 
-# NOTE: remove later lol
-def bepis_print(what, freq):
-    if i % freq == 0:
-        print(f"\r\033[2K{what}", end="",flush=True);
 
 cap = cv2.VideoCapture(0);
 
